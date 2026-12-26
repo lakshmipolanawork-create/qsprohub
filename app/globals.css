@@ -1,0 +1,100 @@
+@import "tailwindcss";
+/* The coding assistant's design notes are not page code. */
+@source not "../.claude";
+
+/* Brand tokens, taken from the logo. See docs/BRAND.md. Change colours here only. */
+@theme {
+  --color-navy: #012043;
+  --color-navy-soft: #486581;
+  --color-glacier: #4bc9ee;
+  --color-cyan: #0388b3;
+  --color-cyan-dark: #026f93;
+  --color-glacier-pale: #eaf6fd;
+  --color-cream: #fff5dc;
+  --color-lemon: #ffd60a;
+  --color-line: #cbdbe6;
+  --color-surface: #f4f8fb;
+  --color-danger: #a61b1b;
+  --color-danger-pale: #fdecec;
+  --color-success: #17643f;
+  --color-success-pale: #e4f4ea;
+  --color-warning: #7a4b00;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  /* Leaves room for the header, which stays in view on large screens. */
+  @media (width >= 64rem) {
+    section[id] {
+      scroll-margin-top: 4.25rem;
+    }
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .heading {
+    @apply font-serif text-[2rem] font-semibold leading-[1.12] tracking-tight md:text-[2.6rem];
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-navy bg-navy px-6 py-2 text-base font-semibold text-white transition-colors hover:bg-[#06477c] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-white px-6 py-2 text-base font-semibold text-navy transition-colors hover:border-navy hover:bg-glacier-pale disabled:opacity-60;
+  }
+  .field {
+    @apply block min-h-11 w-full rounded-xl border border-[#829ab1] bg-white px-3 py-2 text-base text-navy disabled:bg-glacier-pale;
+  }
+  .panel {
+    @apply rounded-3xl border border-line bg-white p-5 sm:p-6;
+  }
+  .disclosure > summary {
+    @apply inline-flex min-h-11 items-center gap-2.5 font-semibold underline-offset-4 hover:underline;
+  }
+  .disclosure > summary::after {
+    content: "";
+    @apply -mt-1 size-2 rotate-45 border-b-2 border-r-2 border-current transition-transform;
+  }
+  .disclosure[open] > summary::after {
+    @apply mt-1 rotate-[225deg];
+  }
+}
+
+/* Keeps a focused field clear of the dashboard's bottom bar. */
+@media (width < 64rem) {
+  html:has(.tab-bar) {
+    scroll-padding-bottom: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}

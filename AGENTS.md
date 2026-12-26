@@ -1,0 +1,14 @@
+# Coding agent rules — QS PRO HUB
+
+Read README.md, all docs/*.md, START-PROMPT.md, .env.example, both supabase/*.sql scripts and the five project skills before coding. PRODUCT.md is the scope; DATABASE.md and schema.sql are the database contract. Resolve conflicts before making changes. Do not build Phase 2 without explicit approval.
+
+1. Prioritize assignment completion: first database/login/permissions, then linked student/course/enrolment/payment workflows, reports, public pages and deployment. Use simple screens, minimal dependencies and mobile-first layout.
+2. Inspect existing files before initializing Next.js; do not overwrite documentation, CLAUDE.md or .gitignore. Use current installed Next.js version docs, supported Node LTS, TypeScript and Tailwind. Scaffold carefully (temporary sibling if create-next-app refuses a nonempty folder).
+3. Implement one BUILD-PLAN step at a time. After major steps, run npm run build and fix errors; also run configured lint/type tests. If setup is pending, state exactly what blocks a build. Verify, don't pretend.
+4. At manual steps pause and give numbered instructions: app/site, where to click, what to copy/paste, what success looks like. Never request passwords or tokens in chat. Use .env.local and Vercel environment settings. No unapproved purchases.
+5. Use Supabase SSR cookies, verified authenticated user and database profile lookup on protected pages AND on every server mutation. Use scoped user-session clients for business records, not a service key to bypass RLS. The server-only secret client is only for the public enquiry RPC. Never trust user-supplied roles, balances or prices.
+6. Validate lengths, IDs, money and status values at server boundary. Use integer paise, stable request IDs, atomic payment RPC and derived balances. No payment deletion or editing in MVP. Use generic safe errors; no sensitive input in logs.
+7. Only owner can see global summaries. Staff sees assigned students/enrolments/payments and unassigned or assigned enquiries; claim unassigned enquiries to self. No public signup, no self-promotion, no real data in demo. Do not loosen RLS or confirmation settings for convenience.
+8. Confirm project identity before running SQL/MCP; never destructive database operations without approval. Test role restrictions with actual tokens, not only hidden buttons.
+9. Don't invent founder photos, job guarantees, testimonials, course prices, contact links or credentials. Logo fallback permitted. Keep verified information editable. Do not add video player, checkout, AI, CMS, analytics or other future features today.
+10. Before publishing, run security, build and mobile checks, inspect git staged files for secrets, and confirm demo banner/noindex and fictional data. Obtain user confirmation for public push/deploy. No claim of completion without live checks.
